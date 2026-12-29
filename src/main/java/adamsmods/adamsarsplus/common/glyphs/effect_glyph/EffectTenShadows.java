@@ -29,6 +29,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -41,6 +42,14 @@ public class EffectTenShadows extends AbstractEffect{
         super("glyph_effecttenshadows", "Ten Shadows");
     }
     public static EffectTenShadows INSTANCE = new EffectTenShadows();
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentExtendTime.INSTANCE,"");
+        map.put(AugmentDurationDown.INSTANCE,"");
+    }
 
     public void onResolve(HitResult rayTraceResult, Level world, @Nullable LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {
 

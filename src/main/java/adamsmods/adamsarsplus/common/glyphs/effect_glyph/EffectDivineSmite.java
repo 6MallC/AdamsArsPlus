@@ -28,6 +28,19 @@ public class EffectDivineSmite extends AbstractEffect implements IDamageEffect {
     }
 
     @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentSensitive.INSTANCE,"");
+        map.put(AugmentAOE.INSTANCE,"");
+    }
+
+    @Override
+    public String getBookDescription() {
+        return "Upgraded version of lightning that deals increased damage by consuming levels of 'shocked'";
+    }
+
+    @Override
     public void onResolve(HitResult rayTraceResult, Level world, @Nullable LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {
         Vec3 pos = this.safelyGetHitPos(rayTraceResult);
         EntityDivineSmite lightningBoltEntity = new EntityDivineSmite(ModEntities.DIVINE_SMITE.get(), world);

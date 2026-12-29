@@ -40,6 +40,14 @@ public class EffectIceburst extends AbstractEffect implements IDamageEffect {
     public static EffectIceburst INSTANCE = new EffectIceburst();
 
     @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentAOE.INSTANCE,"");
+        map.put(AugmentPierce.INSTANCE,"");
+    }
+
+    @Override
     public void onResolveBlock(BlockHitResult rayTraceResult, Level world,@NotNull LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {
         double aoe = spellStats.getAoeMultiplier();
         int radius = (int) aoe;

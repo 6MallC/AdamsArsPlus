@@ -4,10 +4,7 @@ import adamsmods.adamsarsplus.AdamsArsPlus;
 import com.hollingsworth.arsnouveau.api.spell.*;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.LivingCaster;
 import com.hollingsworth.arsnouveau.api.util.BlockUtil;
-import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAOE;
-import com.hollingsworth.arsnouveau.common.spell.augment.AugmentDurationDown;
-import com.hollingsworth.arsnouveau.common.spell.augment.AugmentExtendTime;
-import com.hollingsworth.arsnouveau.common.spell.augment.AugmentPierce;
+import com.hollingsworth.arsnouveau.common.spell.augment.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -19,6 +16,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Map;
 import java.util.Set;
 
 import static adamsmods.adamsarsplus.registry.ModPotions.SIMPLE_DOMAIN_EFFECT;
@@ -29,6 +27,18 @@ public class EffectSimpleDomain extends AbstractEffect implements IPotionEffect 
         super("glyph_effectsimpledomain", "Simple Domain");
     }
     public static EffectSimpleDomain INSTANCE = new EffectSimpleDomain();
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentExtendTime.INSTANCE,"");
+        map.put(AugmentDurationDown.INSTANCE,"");
+        map.put(AugmentPierce.INSTANCE,"");
+        map.put(AugmentAOE.INSTANCE,"");
+    }
+
+
 
     @Override
     public void applyConfigPotion(LivingEntity entity, Holder<MobEffect> potionEffect, SpellStats spellStats) {
@@ -103,11 +113,16 @@ public class EffectSimpleDomain extends AbstractEffect implements IPotionEffect 
     }
 
     public @NotNull Set<AbstractAugment> getCompatibleAugments() {
-        return this.augmentSetOf(new AbstractAugment[]{AugmentExtendTime.INSTANCE, AugmentDurationDown.INSTANCE, AugmentPierce.INSTANCE, AugmentAOE.INSTANCE});
+        return this.augmentSetOf(
+                AugmentExtendTime.INSTANCE,
+                AugmentDurationDown.INSTANCE,
+                AugmentPierce.INSTANCE,
+                AugmentAOE.INSTANCE
+        );
     }
 
     public @NotNull Set<SpellSchool> getSchools() {
-        return this.setOf(new SpellSchool[]{SpellSchools.ABJURATION});
+        return this.setOf(SpellSchools.ABJURATION);
     }
 
     public int getBaseDuration() {

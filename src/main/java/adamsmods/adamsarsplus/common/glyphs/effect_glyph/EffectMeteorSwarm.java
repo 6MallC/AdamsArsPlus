@@ -21,6 +21,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class EffectMeteorSwarm extends AbstractEffect implements IPropagator {
@@ -29,6 +30,18 @@ public class EffectMeteorSwarm extends AbstractEffect implements IPropagator {
         super("glyph_effectmeteorswarm", "Meteor Swarm");
     }
     public static final EffectMeteorSwarm INSTANCE = new EffectMeteorSwarm();
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentAOE.INSTANCE,"");
+        map.put(AugmentAccelerate.INSTANCE,"");
+        map.put(AugmentSensitive.INSTANCE,"");
+        map.put(AugmentPierce.INSTANCE,"");
+    }
+
+
 
     @Override
     public void buildConfig(ModConfigSpec.Builder builder) {

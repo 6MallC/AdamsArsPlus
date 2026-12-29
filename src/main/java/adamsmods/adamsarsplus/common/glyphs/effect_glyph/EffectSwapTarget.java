@@ -5,6 +5,7 @@ import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.IWrappedCaster;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.LivingCaster;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
 import com.hollingsworth.arsnouveau.api.util.BlockUtil;
+import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
 import com.hollingsworth.arsnouveau.common.spell.effect.EffectToss;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 
+import java.util.Map;
 import java.util.Set;
 
 public class EffectSwapTarget extends AbstractEffect {
@@ -22,6 +24,17 @@ public class EffectSwapTarget extends AbstractEffect {
         super("glyph_effectswaptarget", "Swap Target");
     }
     public static EffectSwapTarget INSTANCE = new EffectSwapTarget();
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        // N/A? -Mojo
+    }
+
+    @Override
+    public String getBookDescription() {
+        return "Swaps the roles of the caster and target, allowing for more complex logic. (Credit to ArsOmega)";
+    }
 
     @Override
     public void onResolveEntity(EntityHitResult rayTraceResult, Level world, LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {

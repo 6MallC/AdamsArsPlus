@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Map;
 import java.util.Set;
 
 public class EffectBlueFlame extends AbstractEffect {
@@ -23,6 +24,21 @@ public class EffectBlueFlame extends AbstractEffect {
 
     public EffectBlueFlame() {
         super("glyph_effectblueflame", "Cremation");
+    }
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentAOE.INSTANCE,"");
+        map.put(AugmentAccelerate.INSTANCE,"");
+        map.put(AugmentExtendTime.INSTANCE,"");
+        map.put(AugmentSensitive.INSTANCE,"");
+    }
+
+    @Override
+    public String getBookDescription() {
+        return "Creates a bonfire that burns anything in contact.";
     }
 
     @Override

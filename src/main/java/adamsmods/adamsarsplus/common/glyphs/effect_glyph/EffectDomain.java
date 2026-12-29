@@ -26,6 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -37,6 +38,20 @@ public class EffectDomain extends AbstractEffect {
     public static final EffectDomain INSTANCE = new EffectDomain();
     public EffectDomain() {
         super("glyph_effectdomain", "Domain");
+    }
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");// Refinement+
+        map.put(AugmentAOE.INSTANCE,"");            // Barrier size+
+        map.put(AugmentAccelerate.INSTANCE,"");  // Cast time+
+        map.put(AugmentDecelerate.INSTANCE,"");    // Cast time-
+        map.put(AugmentExtendTime.INSTANCE,"");   // Barrier time+
+        map.put(AugmentDurationDown.INSTANCE,"");  // Barrier time-
+        map.put(AugmentPierce.INSTANCE,"");       // Dome
+        map.put(AugmentExtract.INSTANCE,"");      // Filter self
+        map.put(AugmentOpenDomain.INSTANCE,"");    // Removes barrier & targets blocks
     }
 
     public boolean canUseDomian(LivingEntity playerEntity) {

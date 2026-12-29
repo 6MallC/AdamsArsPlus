@@ -41,6 +41,21 @@ public class EffectRaiseEarth extends AbstractEffect implements IDamageEffect {
     }
     public static final EffectRaiseEarth INSTANCE = new EffectRaiseEarth();
 
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentAOE.INSTANCE,"");
+        map.put(AugmentAccelerate.INSTANCE,"");
+        map.put(AugmentSensitive.INSTANCE,"");
+        map.put(AugmentPierce.INSTANCE,"");
+    }
+
+    @Override
+    public String getBookDescription() {
+        return "Raises a pillar of earth, pushing away any nearby entities.";
+    }
+
     final static int maxCheckUp = 4;
 
     @Override

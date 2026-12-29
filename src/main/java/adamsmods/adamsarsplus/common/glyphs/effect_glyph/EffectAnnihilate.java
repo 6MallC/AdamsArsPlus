@@ -8,7 +8,6 @@ import com.hollingsworth.arsnouveau.api.util.DamageUtil;
 import com.hollingsworth.arsnouveau.api.util.SpellUtil;
 import com.hollingsworth.arsnouveau.common.datagen.BlockTagProvider;
 import com.hollingsworth.arsnouveau.common.spell.augment.*;
-import com.hollingsworth.arsnouveau.common.spell.effect.EffectBreak;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
@@ -51,6 +50,18 @@ public class EffectAnnihilate extends AbstractEffect implements IDamageEffect {
     public EffectAnnihilate() {
         super("glyph_effectannihilate", "Annihilate");
     }
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentAmplify.INSTANCE,"");
+    }
+
+    @Override
+    public String getBookDescription() {
+        return "Conjures the void itself to destroy blocks without creating items and deal damage capable of bypassing most defenses.";
+    }
+
 
     @Override
     public void onResolveEntity(EntityHitResult rayTraceResult, Level world, @Nonnull LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {

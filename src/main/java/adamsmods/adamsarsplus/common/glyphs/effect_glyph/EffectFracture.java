@@ -1,6 +1,7 @@
 package adamsmods.adamsarsplus.common.glyphs.effect_glyph;
 
 import com.hollingsworth.arsnouveau.api.spell.*;
+import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentDurationDown;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentExtendTime;
 import net.minecraft.core.Holder;
@@ -12,6 +13,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Map;
 import java.util.Set;
 
 import static adamsmods.adamsarsplus.registry.ModPotions.FRACTURE_EFFECT;
@@ -22,6 +24,15 @@ public class EffectFracture extends AbstractEffect implements IPotionEffect {
         super("glyph_effectfracture", "Fracture");
     }
     public static EffectFracture INSTANCE = new EffectFracture();
+
+    @Override
+    public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
+        super.addAugmentDescriptions(map);
+        map.put(AugmentExtendTime.INSTANCE,"");
+        map.put(AugmentDurationDown.INSTANCE,"");
+    }
+
+
 
     @Override
     public void applyConfigPotion(LivingEntity entity, Holder<MobEffect> potionEffect, SpellStats spellStats) {
@@ -55,11 +66,11 @@ public class EffectFracture extends AbstractEffect implements IPotionEffect {
     }
 
     public @NotNull Set<AbstractAugment> getCompatibleAugments() {
-        return this.augmentSetOf(new AbstractAugment[]{AugmentExtendTime.INSTANCE, AugmentDurationDown.INSTANCE});
+        return this.augmentSetOf(AugmentExtendTime.INSTANCE, AugmentDurationDown.INSTANCE);
     }
 
     public @NotNull Set<SpellSchool> getSchools() {
-        return this.setOf(new SpellSchool[]{SpellSchools.ELEMENTAL_EARTH});
+        return this.setOf(SpellSchools.ELEMENTAL_EARTH);
     }
 
     public int getBaseDuration() {
