@@ -46,14 +46,15 @@ public class EffectDomain extends AbstractEffect {
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
         super.addAugmentDescriptions(map);
         map.put(AugmentAmplify.INSTANCE,"");// Refinement+
-        map.put(AugmentAOE.INSTANCE,"");            // Barrier size+
-        map.put(AugmentAccelerate.INSTANCE,"");  // Cast time+
-        map.put(AugmentDecelerate.INSTANCE,"");    // Cast time-
+        map.put(AugmentAOE.INSTANCE,"Expand the effective range");            // Barrier size+
+        map.put(AugmentAccelerate.INSTANCE,"cast spells faster");  // Cast time+
+        map.put(AugmentDecelerate.INSTANCE,"cast spells slower");    // Cast time-
         map.put(AugmentExtendTime.INSTANCE,"");   // Barrier time+
         map.put(AugmentDurationDown.INSTANCE,"");  // Barrier time-
         map.put(AugmentPierce.INSTANCE,"");       // Dome
         map.put(AugmentExtract.INSTANCE,"");      // Filter self
-        map.put(AugmentOpenDomain.INSTANCE,"");    // Removes barrier & targets blocks
+        map.put(AugmentOpenDomain.INSTANCE,"Removes barrier & targets blocks");
+
     }
 
     public boolean canUseDomian(LivingEntity playerEntity) {
@@ -163,7 +164,7 @@ public class EffectDomain extends AbstractEffect {
 
     @Override
     public String getBookDescription() {
-        return "Creates a Sphereical area that applies spells on nearby entities for a short time. Applying Sensitive will make this spell target blocks instead. AOE will expand the effective range, Accelerate will cast spells faster, Dampen will cause the domain to be affected by gravity, and Extend Time will increase the duration. After casting a spell with Domain the caster will be effected by Domain burnout and will be unable to cast another domain.";
+        return "Creates a Sphereical area that applies spells on nearby entities for a short time. Dampen will cause the domain to be affected by gravity, and Extend Time will increase the duration. After casting a spell with Domain the caster will be effected by Domain burnout and will be unable to cast another domain.";
     }
 
     @Override

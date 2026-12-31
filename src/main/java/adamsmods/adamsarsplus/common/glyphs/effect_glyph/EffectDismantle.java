@@ -35,8 +35,8 @@ public class EffectDismantle extends AbstractEffect implements IDamageEffect {
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
         super.addAugmentDescriptions(map);
-        map.put(AugmentAmplify.INSTANCE,"");
-        map.put(AugmentAccelerate.INSTANCE,"");
+        map.put(AugmentAmplify.INSTANCE,"Increases Damage");
+        map.put(AugmentAccelerate.INSTANCE,"Reduces I-frames however Damage will diminish the quicker an enemy is hit.");
     }
 
     @Override

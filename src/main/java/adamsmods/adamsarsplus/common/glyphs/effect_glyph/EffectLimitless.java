@@ -55,7 +55,7 @@ public class EffectLimitless extends AbstractEffect implements IDamageEffect {
         super.addAugmentDescriptions(map);
         map.put(AugmentAmplify.INSTANCE,"Multiply the velocity by: -X/3. For blue.");
         map.put(AugmentAOE.INSTANCE,"Increases the radius of the effect");
-        map.put(AugmentDampen.INSTANCE,"multiply the velocity by -1. For red.");
+        map.put(AugmentDampen.INSTANCE,"Multiply the velocity by -1. For red.");
         map.put(AugmentSensitive.INSTANCE,"Allows the caster to be affected by their own limitless");
         map.put(AugmentPierce.INSTANCE,"Allows limitless to resolve on blocks, creating a point from where the effects emit from. will also deal damage relating to purple.");
         map.put(AugmentExtendTime.INSTANCE,"Increases the duration of any effect caused by limitless, effectively required to do anything with it.");

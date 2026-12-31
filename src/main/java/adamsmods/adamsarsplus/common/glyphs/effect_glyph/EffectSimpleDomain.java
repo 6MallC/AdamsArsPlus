@@ -109,7 +109,7 @@ public class EffectSimpleDomain extends AbstractEffect implements IPotionEffect 
     }
 
     public String getBookDescription() {
-        return "Grants a simple domain that protects against the surehit of domains. ";
+        return "Grants a simple domain that protects against the sure-hit of domains.";
     }
 
     public SpellTier defaultTier() {

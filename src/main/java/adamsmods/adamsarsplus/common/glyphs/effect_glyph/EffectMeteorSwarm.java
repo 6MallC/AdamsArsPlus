@@ -46,7 +46,9 @@ public class EffectMeteorSwarm extends AbstractEffect implements IPropagator {
             map.put(AugmentPierce.INSTANCE,"");
     }
 
-
+    public String getBookDescription() {
+        return "Summons a meteor that falls at the spot where the spell is resolved. The meteor propagates the rest of the spell upon crashing. The greater the height the meteor falls from the remaining spell will have amplify augments added.";
+    }
 
     @Override
     public void buildConfig(ModConfigSpec.Builder builder) {

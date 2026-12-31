@@ -49,7 +49,7 @@ public class EffectTenShadows extends AbstractEffect{
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
         super.addAugmentDescriptions(map);
-        map.put(AugmentAmplify.INSTANCE,"");
+        map.put(AugmentAmplify.INSTANCE,"Change shiginami");
         map.put(AugmentExtendTime.INSTANCE,"");
         map.put(AugmentDurationDown.INSTANCE,"");
     }

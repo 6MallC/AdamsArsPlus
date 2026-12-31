@@ -45,10 +45,10 @@ public class EffectSummonUndead_boss extends AbstractEffect {
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
         super.addAugmentDescriptions(map);
-        map.put(AugmentAmplify.INSTANCE,"");
-        map.put(AugmentExtendTime.INSTANCE,"");
-        map.put(AugmentDurationDown.INSTANCE,"");
-        map.put(AugmentSplit.INSTANCE,"");
+        map.put(AugmentAmplify.INSTANCE,"Upgrade Their sword");
+        map.put(AugmentExtendTime.INSTANCE,"Increase duration");
+        map.put(AugmentDurationDown.INSTANCE,"Decrease duration");
+        map.put(AugmentSplit.INSTANCE,"Give the summon a bow instead");
     }
 
     public void onResolve(HitResult rayTraceResult, Level world, @Nullable LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {
@@ -141,7 +141,7 @@ public class EffectSummonUndead_boss extends AbstractEffect {
     }
 
     public String getBookDescription() {
-        return "Summons a number of Skeleton allies that will attack nearby hostile enemies. These Skeletons will last a short time until they begin to take damage, but time may be extended with the Extend Time augment.  Additionally, their summoned weapons are changed using augments, use Amplify to give it a better sword, or Pierce to give it a bow.  Adding Split after the effect will add to the number of summoned skeletons.";
+        return "Summons a number of Skeleton allies that will attack nearby hostile enemies. These Skeletons will last a short time until they begin to take damage, but time may be extended with the Extend Time augment.  Additionally, their summoned weapons are changed using augments,  or Pierce to give it a bow.  Adding Split after the effect will add to the number of summoned skeletons.";
     }
 
     public @NotNull Set<SpellSchool> getSchools() {

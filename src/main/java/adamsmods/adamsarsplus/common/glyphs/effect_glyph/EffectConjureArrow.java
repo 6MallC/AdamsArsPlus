@@ -46,12 +46,12 @@ public class EffectConjureArrow extends AbstractEffect {
         map.put(AugmentRandomize.INSTANCE,"");
         map.put(AugmentDecelerate.INSTANCE,"");
         map.put(AugmentAmplify.INSTANCE,"");
-        map.put(AugmentSplit.INSTANCE,"");
+        map.put(AugmentSplit.INSTANCE,"increase how many arrows are created.");
     }
 
     @Override
     public String getBookDescription() {
-        return "Conjures an arrow propelled towards a target. Split will increase how many arrows are created.";
+        return "Conjures an arrow propelled towards a target.";
     }
 
     public void summonArrow(Level world, HitResult rayTraceResult, @Nullable LivingEntity shooter, SpellContext spellContext, SpellStats stats){

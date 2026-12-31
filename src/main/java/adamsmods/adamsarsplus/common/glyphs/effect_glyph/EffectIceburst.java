@@ -49,6 +49,8 @@ public class EffectIceburst extends AbstractEffect implements IDamageEffect {
         map.put(AugmentPierce.INSTANCE,"");
     }
 
+
+
     @Override
     public void onResolveBlock(BlockHitResult rayTraceResult, Level world,@NotNull LivingEntity shooter, SpellStats spellStats, SpellContext spellContext, SpellResolver resolver) {
         double aoe = spellStats.getAoeMultiplier();
@@ -172,7 +174,7 @@ public class EffectIceburst extends AbstractEffect implements IDamageEffect {
 
     @Override
     public String getBookDescription() {
-        return " ";
+        return "When the spell resolves on an ice block Iceburst will shatter the block and damage nearby entities.";
     }
 
    @NotNull

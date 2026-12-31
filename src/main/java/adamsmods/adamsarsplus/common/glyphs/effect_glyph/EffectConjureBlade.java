@@ -58,7 +58,7 @@ public class EffectConjureBlade extends AbstractEffect {
 
     @Override
     public String getBookDescription() {
-        return "Conjures a weapon propelled towards a target. If a weapon is held a replica of that weapon will be created for this spell. Split will increase how many blades are created.";
+        return "Conjures a weapon propelled towards a target. If a weapon is held a replica of that weapon will be created for this spell.";
     }
 
     @Override
