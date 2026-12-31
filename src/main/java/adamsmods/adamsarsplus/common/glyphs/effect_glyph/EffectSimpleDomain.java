@@ -7,6 +7,7 @@ import com.hollingsworth.arsnouveau.api.util.BlockUtil;
 import com.hollingsworth.arsnouveau.common.spell.augment.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,14 +20,17 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static adamsmods.adamsarsplus.registry.ModPotions.SIMPLE_DOMAIN_EFFECT;
 
 public class EffectSimpleDomain extends AbstractEffect implements IPotionEffect {
+    public static EffectSimpleDomain INSTANCE = new EffectSimpleDomain(prefix("glyph_effectsimpledomain"), "Simple Domain");
 
-    public EffectSimpleDomain() {
-        super("glyph_effectsimpledomain", "Simple Domain");
+
+    public EffectSimpleDomain(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectSimpleDomain INSTANCE = new EffectSimpleDomain();
+
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

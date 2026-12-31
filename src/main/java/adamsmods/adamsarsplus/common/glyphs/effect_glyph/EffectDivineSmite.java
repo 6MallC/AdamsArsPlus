@@ -20,11 +20,15 @@ import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
+
 public class EffectDivineSmite extends AbstractEffect implements IDamageEffect {
 
-    public static final EffectDivineSmite INSTANCE = new EffectDivineSmite();
-    public EffectDivineSmite() {
-        super("glyph_effectdivinesmite", "Divine Smite");
+    public static final EffectDivineSmite INSTANCE = new EffectDivineSmite(prefix("glyph_effectdivinesmite"), "Divine Smite");
+
+
+    public EffectDivineSmite(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
 
     @Override

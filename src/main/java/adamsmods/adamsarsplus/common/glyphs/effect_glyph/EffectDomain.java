@@ -30,14 +30,16 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static adamsmods.adamsarsplus.ConfigHandler.Common.DOMAIN_BURNOUT;
 import static adamsmods.adamsarsplus.registry.ModPotions.DOMAIN_BURNOUT_EFFECT;
 
 public class EffectDomain extends AbstractEffect {
 
-    public static final EffectDomain INSTANCE = new EffectDomain();
-    public EffectDomain() {
-        super("glyph_effectdomain", "Domain");
+    public static final EffectDomain INSTANCE = new EffectDomain(prefix("glyph_effectdomain"), "Domain");
+
+    public EffectDomain(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
 
     @Override

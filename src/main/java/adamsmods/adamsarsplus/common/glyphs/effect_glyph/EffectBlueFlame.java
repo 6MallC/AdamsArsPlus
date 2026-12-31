@@ -18,13 +18,16 @@ import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
+
 public class EffectBlueFlame extends AbstractEffect {
 
-    public static final EffectBlueFlame INSTANCE = new EffectBlueFlame();
+    public static final EffectBlueFlame INSTANCE = new EffectBlueFlame(prefix("glyph_effectblueflame"), "Cremation");
 
-    public EffectBlueFlame() {
-        super("glyph_effectblueflame", "Cremation");
+    public EffectBlueFlame(ResourceLocation glyphEffectblueflame, String cremation) {
+        super(glyphEffectblueflame,cremation);
     }
+
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

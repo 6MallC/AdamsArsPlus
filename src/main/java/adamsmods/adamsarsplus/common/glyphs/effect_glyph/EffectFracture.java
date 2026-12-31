@@ -5,6 +5,7 @@ import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentDurationDown;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentExtendTime;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,14 +17,17 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static adamsmods.adamsarsplus.registry.ModPotions.FRACTURE_EFFECT;
 
 public class EffectFracture extends AbstractEffect implements IPotionEffect {
 
-    public EffectFracture() {
-        super("glyph_effectfracture", "Fracture");
+
+    public static EffectFracture INSTANCE = new EffectFracture(prefix("glyph_effectfracture"), "Fracture");
+
+    public EffectFracture(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectFracture INSTANCE = new EffectFracture();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

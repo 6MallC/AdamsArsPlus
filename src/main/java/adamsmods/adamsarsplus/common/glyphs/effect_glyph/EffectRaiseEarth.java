@@ -31,15 +31,18 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static net.minecraft.world.level.block.Blocks.AIR;
 
 public class EffectRaiseEarth extends AbstractEffect implements IDamageEffect {
 
+    public static final EffectRaiseEarth INSTANCE = new EffectRaiseEarth(prefix("glyph_effectraiseearth"), "Raise Earth");
 
-    public EffectRaiseEarth() {
-        super("glyph_effectraiseearth", "Raise Earth");
+
+    public EffectRaiseEarth(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static final EffectRaiseEarth INSTANCE = new EffectRaiseEarth();
+
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

@@ -33,15 +33,18 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static adamsmods.adamsarsplus.common.capability.TSrankCap.getTsTier;
 import static adamsmods.adamsarsplus.registry.ModPotions.TENSHADOWS_EFFECT;
 
 public class EffectTenShadows extends AbstractEffect{
 
-    public EffectTenShadows() {
-        super("glyph_effecttenshadows", "Ten Shadows");
+
+    public static EffectTenShadows INSTANCE = new EffectTenShadows(prefix("glyph_effecttenshadows"), "Ten Shadows");
+
+    public EffectTenShadows(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectTenShadows INSTANCE = new EffectTenShadows();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

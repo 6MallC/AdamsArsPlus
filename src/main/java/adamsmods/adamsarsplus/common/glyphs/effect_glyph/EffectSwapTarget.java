@@ -18,12 +18,16 @@ import net.minecraft.world.phys.EntityHitResult;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
+
 public class EffectSwapTarget extends AbstractEffect {
 
-    public EffectSwapTarget() {
-        super("glyph_effectswaptarget", "Swap Target");
+
+    public static EffectSwapTarget INSTANCE = new EffectSwapTarget(prefix("glyph_effectswaptarget"), "Swap Target");
+
+    public EffectSwapTarget(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectSwapTarget INSTANCE = new EffectSwapTarget();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

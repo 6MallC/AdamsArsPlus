@@ -17,15 +17,18 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static adamsmods.adamsarsplus.registry.ModPotions.SOUL_RIME_EFFECT;
 
 
 public class EffectSoulRime extends AbstractEffect implements IPotionEffect {
 
-    public EffectSoulRime() {
-        super("glyph_effectsoulrime", "Soul Rime");
+
+    public static EffectSoulRime INSTANCE = new EffectSoulRime(prefix("glyph_effectsoulrime"), "Soul Rime");
+
+    public EffectSoulRime(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectSoulRime INSTANCE = new EffectSoulRime();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

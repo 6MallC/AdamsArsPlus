@@ -30,14 +30,17 @@ import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static com.hollingsworth.arsnouveau.setup.registry.ItemsRegistry.ENCHANTERS_SWORD;
 
 public class EffectSummonUndead_boss extends AbstractEffect {
 
-    public EffectSummonUndead_boss() {
-        super("glyph_effectsummonundead_m", "Summon Undead");
+
+    public static EffectSummonUndead_boss INSTANCE = new EffectSummonUndead_boss(prefix("glyph_effectsummonundead_m"), "Summon Undead");
+
+    public EffectSummonUndead_boss(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectSummonUndead_boss INSTANCE = new EffectSummonUndead_boss();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

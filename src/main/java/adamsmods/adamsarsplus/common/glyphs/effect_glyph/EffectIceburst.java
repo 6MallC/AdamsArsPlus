@@ -29,15 +29,17 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static adamsmods.adamsarsplus.registry.ModPotions.ICEBURST_EFFECT;
 import static com.hollingsworth.arsnouveau.client.particle.ParticleColor.random;
 
 public class EffectIceburst extends AbstractEffect implements IDamageEffect {
 
-    public EffectIceburst() {
-        super("glyph_effecticeburst", "Iceburst");
+    public static EffectIceburst INSTANCE = new EffectIceburst(prefix("glyph_effecticeburst"), "Iceburst");
+
+    public EffectIceburst(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectIceburst INSTANCE = new EffectIceburst();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

@@ -7,6 +7,7 @@ import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.TileCaster;
 import com.hollingsworth.arsnouveau.common.block.BasicSpellTurret;
 import com.hollingsworth.arsnouveau.common.block.tile.RotatingTurretTile;
 import com.hollingsworth.arsnouveau.common.spell.augment.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -24,21 +25,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
+
 public class EffectMeteorSwarm extends AbstractEffect implements IPropagator {
 
-    public EffectMeteorSwarm() {
-        super("glyph_effectmeteorswarm", "Meteor Swarm");
+
+    public static final EffectMeteorSwarm INSTANCE = new EffectMeteorSwarm(prefix("glyph_effectmeteorswarm"), "Meteor Swarm");
+
+    public EffectMeteorSwarm(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static final EffectMeteorSwarm INSTANCE = new EffectMeteorSwarm();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
         super.addAugmentDescriptions(map);
-        map.put(AugmentAmplify.INSTANCE,"");
-        map.put(AugmentAOE.INSTANCE,"");
-        map.put(AugmentAccelerate.INSTANCE,"");
-        map.put(AugmentSensitive.INSTANCE,"");
-        map.put(AugmentPierce.INSTANCE,"");
+            map.put(AugmentAmplify.INSTANCE,"");
+            map.put(AugmentAOE.INSTANCE,"");
+            map.put(AugmentAccelerate.INSTANCE,"");
+            map.put(AugmentSensitive.INSTANCE,"");
+            map.put(AugmentPierce.INSTANCE,"");
     }
 
 

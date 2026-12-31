@@ -5,6 +5,7 @@ import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentDurationDown;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentExtendTime;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,14 +17,17 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static adamsmods.adamsarsplus.registry.ModPotions.ERUPTION_EFFECT;
 
 public class EffectEruption extends AbstractEffect implements IPotionEffect {
 
-    public EffectEruption() {
-        super("glyph_effecteruption", "Eruption");
+
+    public static EffectEruption INSTANCE = new EffectEruption(prefix("glyph_effecteruption"), "Eruption");
+
+    public EffectEruption(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
-    public static EffectEruption INSTANCE = new EffectEruption();
 
     @Override
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {

@@ -33,11 +33,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
+
 public class EffectConjureBlade extends AbstractEffect {
 
-    public static final EffectConjureBlade INSTANCE = new EffectConjureBlade();
-    public EffectConjureBlade() {
-        super("glyph_effectconjureblade", "Conjure Blade");
+    public static final EffectConjureBlade INSTANCE = new EffectConjureBlade(prefix("glyph_effectconjureblade"), "Conjure Blade");
+
+
+    public EffectConjureBlade(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
 
     @Override

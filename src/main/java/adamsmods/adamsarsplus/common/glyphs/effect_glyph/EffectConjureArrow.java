@@ -26,15 +26,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
 import static net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY;
 import static net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
 
 public class EffectConjureArrow extends AbstractEffect {
 
-    public static final EffectConjureArrow INSTANCE = new EffectConjureArrow();
+    public static final EffectConjureArrow INSTANCE = new EffectConjureArrow(prefix("glyph_effectconjurearrow"), "Conjure Arrow");
 
-    public EffectConjureArrow() {
-        super("glyph_effectconjurearrow", "Conjure Arrow");
+    public EffectConjureArrow(ResourceLocation prefix, String s) {
+        super(prefix,s);
     }
 
     @Override

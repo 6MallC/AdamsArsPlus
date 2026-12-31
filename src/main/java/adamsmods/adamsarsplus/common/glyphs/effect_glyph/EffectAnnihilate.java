@@ -41,14 +41,16 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
+
 public class EffectAnnihilate extends AbstractEffect implements IDamageEffect {
     private static final Logger LOGGER = LogManager.getLogger();
     private static final Map<SpellContext, Set<UUID>> DAMAGED_IN_CONTEXT = Collections.synchronizedMap(new WeakHashMap());
 
-    public static final EffectAnnihilate INSTANCE = new EffectAnnihilate();
+    public static final EffectAnnihilate INSTANCE = new EffectAnnihilate(prefix("glyph_effectannihilate"), "Annihilate");
 
-    public EffectAnnihilate() {
-        super("glyph_effectannihilate", "Annihilate");
+    public EffectAnnihilate(ResourceLocation tag, String description) {
+        super(tag, description);
     }
 
     @Override

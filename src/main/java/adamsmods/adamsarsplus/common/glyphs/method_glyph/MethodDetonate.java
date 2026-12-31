@@ -6,6 +6,7 @@ import com.hollingsworth.arsnouveau.common.spell.augment.*;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,12 +23,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static adamsmods.adamsarsplus.AdamsArsPlus.prefix;
+
 public class MethodDetonate extends AbstractCastMethod {
 
-    public MethodDetonate() {
-        super("glyph_methoddetonate", "Detonate");
+
+    public static final MethodDetonate INSTANCE = new MethodDetonate(prefix("glyph_methoddetonate"), "Detonate");
+
+    public MethodDetonate(ResourceLocation glyphMethoddetonate, String detonate) {
+        super(glyphMethoddetonate,detonate);
     }
-    public static final MethodDetonate INSTANCE = new MethodDetonate();
 
     public void addAugmentDescriptions(Map<AbstractAugment, String> map) {
         super.addAugmentDescriptions(map);
